@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.activity3.ui.components.KitButton
 import com.example.activity3.ui.components.KitButtonStyle
 import com.example.activity3.ui.components.KitCard
+import com.example.activity3.ui.components.KitSearchBar
 import com.example.activity3.ui.components.KitTextField
 import com.example.activity3.ui.components.Status
 import com.example.activity3.ui.components.StatusChip
@@ -33,6 +34,7 @@ fun ComponentShowcaseScreen(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -60,6 +62,11 @@ fun ComponentShowcaseScreen(
                 label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
             )
+            KitSearchBar(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it },
+                placeholder = "Search components..."
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton(
                     text = "Next status",
@@ -81,6 +88,14 @@ fun ComponentShowcaseScreen(
                 trailing = { StatusChip(status) }
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+                if (searchQuery.isNotBlank()) {
+                    Text(
+                        "Search query: $searchQuery",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
         }
     }
